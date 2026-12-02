@@ -136,5 +136,17 @@
   "kapak": "gorseller/reels/2026-11-28-bodrum-patika-kapak.jpg",
   "media_id": "18651017272042545",
   "yayin": "2026-11-28T10:23:34+00:00"
+ },
+ {
+  "id": "reels-2026-12-01-aksam-tempo",
+  "tip": "reels",
+  "tarih": "2026-12-02T11:20:00+03:00",
+  "gorseller": [
+   "gorseller/reels/2026-12-01-aksam-tempo.mp4"
+  ],
+  "kapak": "gorseller/reels/2026-12-01-aksam-tempo-kapak.jpg",
+  "metin": "Pazartesi akşamı, Turgutreis sahili.\n11 km: 2 km ısınma, 3 × 2 km tempo, 2 km soğuma.\n\nTempo kilometreleri 5:30 ile 5:51 arası, aralarda 3 dakika hafif koşu. En hızlı kilometre 5:30.\n\nSen tempo koşusunu nasıl yapıyorsun: aralıklı mı, tek parça mı?\n\n#tempokoşusu #koşu #runningturkey #bodrum #turgutreis",
+  "durum": "bekliyor",
+  "not": "Hesap sahibi hemen paylaşılmasını istedi (02.12.2026). Kaynak: Strava 'Akşam Tempo Antrenmanı' 01.12.2026."
  }
 ]
