@@ -150,5 +150,17 @@
   "not": "Hesap sahibi hemen paylaşılmasını istedi (02.12.2026). Kaynak: Strava 'Akşam Tempo Antrenmanı' 01.12.2026.",
   "media_id": "18186033118438612",
   "yayin": "2026-12-02T08:22:12+00:00"
+ },
+ {
+  "id": "reels-2026-12-05-sabah-patika",
+  "tip": "reels",
+  "tarih": "2026-12-05T00:00:00+03:00",
+  "gorseller": [
+   "gorseller/reels/2026-12-05-sabah-patika.mp4"
+  ],
+  "kapak": "gorseller/reels/2026-12-05-sabah-patika-kapak.jpg",
+  "metin": "Cumartesi sabahı, Bodrum'da denize bakan tepe.\n5 km, 280 m tırmanış. İlk kilometrede 124 m çıktım, ortalama %12 eğim.\n\nBu patikada tempoya bakılmıyor, önemli olan tek sayı tırmanış. Zirve 211 m, manzara videoda.\n\nSen yokuşta koşar mısın, yürür müsün?\n\n#trailrunning #patikakoşusu #bodrum #runningturkey #dağkoşusu",
+  "durum": "bekliyor",
+  "not": "Hesap sahibi hemen paylaşılmasını istedi (05.12.2026). Veri animasyonlu (patika modu). Kaynak: Strava 'Sabah Koşu' 05.12.2026."
  }
 ]
