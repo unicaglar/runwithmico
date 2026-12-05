@@ -66,3 +66,18 @@ Haftalık rapor (`.github/workflows/rapor.yml`, her pazartesi) gönderilerin eri
 5. Actions → **Instagram rapor** → **Run workflow** ile dene
 
 İzin yoksa rapor yine oluşur ama "İstatistikler okunamadı" uyarısı gösterir.
+
+## 7. Veri animasyonu (RunCut tarzı)
+
+`yayinci/veri_animasyonu.py` koşu videosunun üzerine Strava verisiyle animasyonlu bir katman ekler:
+canlı akan mesafe, tempo, nabız (nabız ritminde atan nokta), süre, rotada ilerleyen nokta ve tempo grafiği.
+Video süresi koşunun tamamına yayılır.
+
+Yükleme sayfasında "Veri animasyonu ekle" açıksa sayfa önizlemeyi gösterir ve saniye saniye veriyi (`akis`)
+videoyla birlikte kaydeder. Claude son videoyu şu komutla üretir:
+
+```
+python3 yayinci/veri_animasyonu.py akis.json giris.mp4 cikis.mp4 --baslik "Akşam tempo" --bitis 41
+```
+
+Fontlar (`yayinci/fontlar/`, SIL Open Font License): Anton, IBM Plex Mono.
