@@ -34,9 +34,16 @@ def mmss(sec, hours=False):
     return f"{h}:{m:02d}:{s:02d}" if hours or h else f"{m}:{s:02d}"
 
 class Katman:
-    def __init__(self, d, baslik):
+    def __init__(self, d, baslik, patika=False, tirmanis_toplam=None):
         self.t = d["time"]; self.dist = d["distance"]; self.hr = d.get("heart_rate") or []
         self.v = smooth(d["velocity_smooth"], 3); self.baslik = baslik; self.yer = d.get("yer", "")
+        # patika modu: tempo yerine birikimli tırmanış, grafikte yükselti profili
+        self.patika = patika and bool(d.get("altitude"))
+        if self.patika:
+            alt = smooth(d["altitude"], 2); g = [0.0]
+            for i in range(1, len(alt)): g.append(g[-1] + max(0.0, alt[i] - alt[i - 1]))
+            k = (tirmanis_toplam / g[-1]) if tirmanis_toplam and g[-1] else 1.0   # Strava'nın toplamıyla eşitle
+            self.gain = [x * k for x in g]; self.alt = alt
         self.T = self.t[-1]
         # rota → harita kutusu
         loc = d["location"]; lat0 = sum(a for a, _ in loc) / len(loc); k = math.cos(math.radians(lat0))
@@ -48,9 +55,10 @@ class Katman:
         self.route = [(ox + (x - min(xs)) * sc, oy + (y - min(ys)) * sc) for x, y in zip(xs, ys)]
         # tempo grafiği (hız → yükseklik)
         self.gx, self.gy, self.gw, self.gh = 60, 1515, 600, 80
-        vmin, vmax = min(self.v[1:]), max(self.v)
+        gser = self.alt if self.patika else self.v
+        vmin, vmax = min(gser[1:]), max(gser)
         self.gpts = [(self.gx + self.gw * tt / self.T, self.gy + self.gh - self.gh * (vv - vmin) / ((vmax - vmin) or 1))
-                     for tt, vv in zip(self.t, self.v)]
+                     for tt, vv in zip(self.t, gser)]
         self.static = self._static()
 
     def _static(self):
@@ -99,7 +107,8 @@ class Katman:
         d.text((54 + kw + 18, 1290), "KM", font=f("Anton-Regular.ttf", 64), fill=OR + (255,))
         # alt satır: tempo · nabız · süre
         pace = 1000 / v if v > 0.8 else None
-        cols = [("TEMPO", (mmss(pace) + "/km") if pace and pace < 900 else "–"),
+        first = ("TIRMANIŞ", f"{interp(self.t, self.gain, at):.0f} m") if self.patika else ("TEMPO", (mmss(pace) + "/km") if pace and pace < 900 else "–")
+        cols = [first,
                 ("NABIZ", f"{hr:.0f}" if hr else "–"), ("SÜRE", mmss(at, hours=True))]
         x = 60
         for lab, val in cols:
@@ -117,16 +126,19 @@ class Katman:
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("veri"); ap.add_argument("giris"); ap.add_argument("cikis")
     ap.add_argument("--bitis", type=float, default=None); ap.add_argument("--baslik", default="")
+    ap.add_argument("--maxrate", default="7M", help="en yüksek video bit hızı (ör. 4M); uzun videolarda dosyayı küçültür")
+    ap.add_argument("--patika", action="store_true", help="tempo yerine tırmanış ve yükselti profili")
+    ap.add_argument("--tirmanis", type=float, default=None, help="Strava'daki toplam tırmanış (m), sayaç bununla biter")
     ap.add_argument("--onizleme", default=None, help="yalnızca bu ilerlemede (0..1) tek kare PNG yaz")
     a = ap.parse_args()
-    d = json.load(open(a.veri, encoding="utf-8")); K = Katman(d, a.baslik)
+    d = json.load(open(a.veri, encoding="utf-8")); K = Katman(d, a.baslik, a.patika, a.tirmanis)
     if a.onizleme is not None:
         K.frame(float(a.onizleme)).save(a.cikis); return
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.giris]).decode())
     end = min(a.bitis or dur, dur); n = int(dur * FPS); fade = int(0.6 * FPS)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-i", a.giris, "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-filter_complex", f"[0:v]scale={W}:{H},fps={FPS}[b];[b][1:v]overlay=0:0:shortest=1[v]", "-map", "[v]", "-map", "0:a?",
-                           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M", "-pix_fmt", "yuv420p",
+                           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", a.maxrate, "-bufsize", str(int(a.maxrate.rstrip("M")) * 2) + "M", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", a.cikis], stdin=subprocess.PIPE)
     blank = Image.new("RGBA", (W, H), (0, 0, 0, 0)).tobytes(); ne = int(end * FPS)
     for i in range(n):
