@@ -164,5 +164,17 @@
   "not": "Hesap sahibi hemen paylaşılmasını istedi (05.12.2026). Veri animasyonlu (patika modu). Kaynak: Strava 'Sabah Koşu' 05.12.2026.",
   "media_id": "17969541567212050",
   "yayin": "2026-12-05T11:49:58+00:00"
+ },
+ {
+  "id": "reels-2026-12-10-derleme",
+  "tip": "reels",
+  "tarih": "2026-12-10T12:18:00+03:00",
+  "gorseller": [
+   "gorseller/reels/2026-12-10-derleme.mp4"
+  ],
+  "kapak": "gorseller/reels/2026-12-10-derleme-kapak.jpg",
+  "metin": "Bodrum'da eski şehrin taş sokakları, kuru otlu patikalar, bayraklı tepe, kayalık bir zirve. Ve en sonunda deniz.\n\nKoşu bazen bir antrenman, bazen bir yeri keşfetmenin en güzel yolu. Bu videodaki her karede bir koşu var.\n\nSen en son hangi yeri koşarak keşfettin?\n\n#bodrum #kajupeople #flowzone #trailrunning #runningturkey",
+  "durum": "bekliyor",
+  "not": "Hesap sahibi hemen paylaşılmasını istedi (10.12.2026)."
  }
 ]
