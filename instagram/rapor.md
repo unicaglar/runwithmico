@@ -1,13 +1,14 @@
 # @runwith.mico performans raporu
 
-Güncelleme: 07.12.2026 22:52 (TSİ)
+Güncelleme: 15.12.2026 05:05 (TSİ)
 
-**Takipçi:** 10 · **Gönderi:** 6
+**Takipçi:** 12 · **Gönderi:** 7
 
 > İstatistikler okunamadı: anahtarda `instagram_business_manage_insights` izni yok. KURULUM.md → 6. adım.
 
 | Gönderi | Tür | Tarih | Kaydetme / erişim |
 |---|---|---|---|
+| reels-2026-12-10-derleme | reels | 2026-12-10 | hata: 400 (#10) Application does not have permission for this acti |
 | reels-2026-12-05-sabah-patika | reels | 2026-12-05 | hata: 400 (#10) Application does not have permission for this acti |
 | reels-2026-12-01-aksam-tempo | reels | 2026-12-02 | hata: 400 (#10) Application does not have permission for this acti |
 | reels-2026-11-28-bodrum-patika | reels | 2026-11-28 | hata: 400 (#10) Application does not have permission for this acti |
